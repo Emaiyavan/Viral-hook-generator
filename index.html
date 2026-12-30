@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viral Hook Generator</title>
+<style>
+body{font-family:sans-serif;max-width:500px;margin:40px auto;padding:0 16px;background:#111;color:#fff}
+input,button{width:100%;padding:12px;margin-top:10px;font-size:16px;border-radius:8px;border:0;box-sizing:border-box}
+button{background:#ff3d3d;color:#fff}
+li{margin:10px 0}
+</style>
+</head>
+<body>
+<h1>Viral Hook Generator</h1>
+<p>Enter a topic, get scroll-stopping hooks.</p>
+<input id="t" placeholder="Topic, e.g. horror">
+<button onclick="go()">Generate</button>
+<ul id="out"></ul>
+<script>
+const hooks=["Nobody tells you this about {t}...","I tried {t} for 30 days. Here's what happened.","Stop doing {t} like this.","In this world, {t} changes everything.","3 secrets about {t} nobody shares.","You've been doing {t} wrong.","This {t} story will give you chills.","The truth about {t} no one talks about.","What if {t} was never meant to be easy?"];
+function go(){
+const t=document.getElementById("t").value||"this";
+const out=document.getElementById("out");
+out.innerHTML="";
+hooks.sort(()=>Math.random()-0.5).slice(0,5).forEach(h=>{
+const li=document.createElement("li");
+li.textContent=h.replace("{t}",t);
+out.appendChild(li);
+});
+}
+</script>
+</body>
+</html>
